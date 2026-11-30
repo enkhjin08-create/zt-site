@@ -335,7 +335,7 @@ function saveMessageAndNext(){
   goStep(8);
 }
 
-const DELIVERY_FEE_BASE = 7000;
+const DELIVERY_FEE_BASE = 8000;
 
 function hasFlower(){
   return box.itemIds.some(id => {
@@ -538,8 +538,8 @@ function buildOrderObject(){
     deliveryAddress: isPickup() ? "Дэлгүүрээс өөрөө очиж авна (" + PICKUP_INFO.name + ")" : (box.deliveryAddress || ""),
     recipientKey: box.recipient,
     recipient: box.recipient ? RECIPIENTS[box.recipient].label : "—",
-    container: container ? { id: container.id, name: container.name, price: container.price } : null,
-    items: items.map(p => ({ id: p.id, name: (p.brand ? "[" + p.brand + "] " : "") + p.name, price: p.price })),
+    container: container ? { id: container.id, name: container.name, price: container.price, image: container.image || "" } : null,
+    items: items.map(p => ({ id: p.id, name: (p.brand ? "[" + p.brand + "] " : "") + p.name, price: p.price, image: (Array.isArray(p.images) && p.images[0]) || p.image || "" })),
     message: box.message || "",
     note: box.note || "",
     subtotal: subtotal,

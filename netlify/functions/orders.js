@@ -61,11 +61,11 @@ function sanitizeOrder(input){
   const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 
   const container = (input.container && typeof input.container === "object")
-    ? { id: num(input.container.id), name: str(input.container.name, 100), price: num(input.container.price) }
+    ? { id: num(input.container.id), name: str(input.container.name, 100), price: num(input.container.price), image: str(input.container.image, 300) }
     : null;
 
   const items = Array.isArray(input.items)
-    ? input.items.slice(0, 40).map(i => ({ id: num(i && i.id), name: str(i && i.name, 100), price: num(i && i.price) }))
+    ? input.items.slice(0, 40).map(i => ({ id: num(i && i.id), name: str(i && i.name, 100), price: num(i && i.price), image: str(i && i.image, 300) }))
     : [];
 
   return {

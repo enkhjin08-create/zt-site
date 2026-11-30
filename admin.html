@@ -945,6 +945,10 @@ async function loadOrders(){
     renderStats();
     renderPills();
     renderList();
+    // Хуучин захиалгын барааны зургийг id-аар олохын тулд барааны жагсаалтыг ачаалж, дахин зурна
+    if(!window._ALL_PRODUCTS_ADMIN){
+      try{ await initProducts(); renderList(); }catch(_){}
+    }
   }catch(e){
     if(e.status === 401){
       logout();
@@ -1009,8 +1013,18 @@ function orderCardHTML(o){
   const st = STATUSES[o.status] || STATUSES.new;
   let date = "—";
   try{ date = new Date(o.createdAt).toLocaleString("mn-MN"); }catch(e){}
-  const itemsHTML = (o.items || []).map(i =>
-    `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span>${escapeHTML(i.name)}</span><span>${formatPrice(i.price)}</span></div>`).join("");
+  const thumbOf = i => {
+    let src = i && i.image;
+    if(!src && i && i.id){
+      const all = window._ALL_PRODUCTS_ADMIN || (typeof PRODUCTS !== "undefined" ? PRODUCTS : []);
+      const p = all.find(x => x.id === i.id);
+      if(p) src = (Array.isArray(p.images) && p.images[0]) || p.image;
+    }
+    return src ? `<img src="${escapeHTML(src)}" alt="" loading="lazy" style="width:40px;height:40px;object-fit:cover;border-radius:8px;flex:none;background:var(--paper-deep)">` : `<span style="width:40px;height:40px;border-radius:8px;flex:none;background:var(--paper-deep);display:inline-block"></span>`;
+  };
+  const rowHTML = (i, name) =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;padding:4px 0"><span style="display:flex;align-items:center;gap:10px;min-width:0">${thumbOf(i)}<span>${escapeHTML(name)}</span></span><span style="white-space:nowrap">${formatPrice(i.price)}</span></div>`;
+  const itemsHTML = (o.items || []).map(i => rowHTML(i, i.name)).join("");
   const safeName = escapeHTML(o.customerName || "Нэр өгөгдөөгүй");
   const safePhone = escapeHTML(o.customerPhone || "");
   const safeEmail = escapeHTML(o.customerEmail || "");
@@ -1042,7 +1056,7 @@ function orderCardHTML(o){
       </select>
     </div>
     <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
-      ${o.container ? `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0"><span>📦 ${escapeHTML(o.container.name)}</span><span>${formatPrice(o.container.price)}</span></div>` : `<div style="font-size:12.5px;color:var(--ink-faint)">Сав: бор цаасан уут</div>`}
+      ${o.container ? rowHTML(o.container, "📦 " + o.container.name) : `<div style="font-size:12.5px;color:var(--ink-faint)">Сав: бор цаасан уут</div>`}
       ${itemsHTML || `<div style="font-size:12.5px;color:var(--ink-faint)">Гол бэлэг сонгоогүй</div>`}
     </div>
     ${o.deliveryMethod === "pickup" ? `<details style="margin-top:10px;background:var(--sage-tint);border-radius:12px;padding:10px 14px">

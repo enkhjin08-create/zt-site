@@ -41,11 +41,11 @@ async function fetchCustomData(origin){
       body: JSON.stringify({ action: "list" }),
       signal: controller.signal
     });
-    if(!res.ok) return { products: [], overrides: {} };
+    if(!res.ok) return { products: [], overrides: {}, categories: {} };
     const data = await res.json();
-    return { products: data.products || [], overrides: data.overrides || {} };
+    return { products: data.products || [], overrides: data.overrides || {}, categories: data.categories || {} };
   }catch(e){
-    return { products: [], overrides: {} };
+    return { products: [], overrides: {}, categories: {} };
   }finally{
     clearTimeout(timeout);
   }
@@ -56,19 +56,21 @@ export default async (request, context) => {
   const cat = url.searchParams.get("cat");
 
   const originalResponse = await context.next();
-  if(request.method !== "GET" || !cat || !CATEGORY_LABELS[cat]) return originalResponse;
+  if(request.method !== "GET" || !cat) return originalResponse;
 
   try{
     const custom = await fetchCustomData(url.origin);
+    const customCat = Object.values(custom.categories || {}).find(c => c && c.key === cat);
+    if(!CATEGORY_LABELS[cat] && !customCat) return originalResponse;
     const merged = BUILTIN_PRODUCTS.map(p => Object.assign({}, p, custom.overrides[String(p.id)] || {}))
       .concat(custom.products);
     const inCat = merged.filter(p => p.category === cat && !p.hidden && !p.soldOut && (p.image || (p.images && p.images.length)));
     const pick = inCat.find(p => !isNewYear(p)) || inCat[0];
     let img = pick ? ((pick.images && pick.images[0]) || pick.image) : "/images/uploads/og-image.png";
     if(!/^https?:/i.test(img)) img = new URL(img.replace(/^\.?\//, "/"), url.origin).href;
-    const label = CATEGORY_LABELS[cat];
+    const label = CATEGORY_LABELS[cat] || customCat.label || cat;
     const title = `${label} — Зөвхөн түүнд`;
-    const desc = CATEGORY_DESCRIPTIONS[cat];
+    const desc = CATEGORY_DESCRIPTIONS[cat] || `${label} — Зөвхөн түүнд дэлгүүрийн бүтээгдэхүүнүүд.`;
     const pageUrl = `${url.origin}/category.html?cat=${encodeURIComponent(cat)}`;
 
     const tags = `<meta property="og:type" content="website">

@@ -348,22 +348,10 @@ function hasFlower(){
 const PICKUP_ORCHLON = {
   name: "Орчлон салбар",
   address: "Орчлон цогцолбор, 3 давхар, 312 тоот (Хүнс, хөдөө аж ахуйн яамны эсрэг), Улаанбаатар",
-  hours: "19:00 хүртэл"
+  hours: "10:00–19:00"
 };
-const PICKUP_EDUPARK = {
-  name: "Meowie Giftshop · Edupark салбар",
-  address: "Edupark, 1 давхар, эскалаторын хажууд, Улаанбаатар",
-  hours: "11:00–19:00"
-};
-// Meowie бараатай (Edupark-ийн нөөц) хайрцгийг Edupark салбараас авна.
-function hasMeowie(){
-  return box.itemIds.some(id => { const p = getProduct(id); return p && p.brand === "Meowie"; });
-}
-const PICKUP_INFO = {
-  get name(){ return hasMeowie() && !hasFlower() ? PICKUP_EDUPARK.name : PICKUP_ORCHLON.name; },
-  get address(){ return hasMeowie() && !hasFlower() ? PICKUP_EDUPARK.address : PICKUP_ORCHLON.address; },
-  get hours(){ return hasMeowie() && !hasFlower() ? PICKUP_EDUPARK.hours : PICKUP_ORCHLON.hours; }
-};
+// Өөрөө очиж авах нь зөвхөн Орчлон салбараас.
+const PICKUP_INFO = PICKUP_ORCHLON;
 function isPickup(){ return box.deliveryMode === "pickup"; }
 function setDeliveryMode(m){
   syncCustomerFields();
@@ -382,7 +370,7 @@ function deliveryModeHTML(){
     <div style="margin-top:14px">
       <label class="field-label">Хэрхэн авах вэ?</label>
       ${card("deliver", "🚚 Хүргүүлж авна", hasFlower() ? "Амьд цэцгийг UBCab-аар хүргэнэ" : "Улаанбаатарын А, Б бүсэд 24-48 цагийн дотор", hasFlower() ? "Зайнаас хамаарна" : formatPrice(DELIVERY_FEE_BASE), !pk)}
-      ${card("pickup", "🏪 Дэлгүүрээс өөрөө очиж авна", PICKUP_INFO.name + " · " + PICKUP_INFO.hours, "Үнэгүй", pk)}
+      ${card("pickup", "🏪 Зөвхөн Орчлон салбараас очиж авна", PICKUP_INFO.name + " · " + PICKUP_INFO.hours, "Үнэгүй", pk)}
       ${pk ? `<div style="margin-top:10px;background:var(--sage-tint);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55">
         📍 <b>${PICKUP_INFO.name}</b><br>${PICKUP_INFO.address}<br>🕒 ${PICKUP_INFO.hours}<br>
         <span style="color:var(--ink-soft)">Захиалга бэлэн болмогц утас/имэйлээр мэдэгдэнэ. Хүргэлтийн төлбөр төлөхгүй.</span></div>` : ""}

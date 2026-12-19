@@ -170,7 +170,7 @@ async function sendStatusUpdateEmail(order, newStatus){
   if(!order.customerEmail || !order.customerEmail.includes("@")) return;
 
   const info = STATUS_EMAIL_TEXT[newStatus] || STATUS_EMAIL_TEXT.new;
-  const from = process.env.RESEND_FROM || "onboarding@resend.dev";
+  const from = process.env.RESEND_FROM || "Зөвхөн түүнд <orders@zuvhuntuund.com>";
 
   const html = `
     <div style="font-family:sans-serif;max-width:480px;margin:0 auto">
@@ -233,6 +233,7 @@ exports.handler = async (event) => {
       doc.orders.push(order);
       await writeDoc(doc);
       await sendOrderNotificationEmail(order);
+      await sendStatusUpdateEmail(order, "new"); // захиалагчид хүлээн авсан баталгаа
       return json(200, { ok: true, id: order.id, discount: order.discount, total: order.total });
     }
 

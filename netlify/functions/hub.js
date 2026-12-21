@@ -15,7 +15,7 @@
    Хаягуудыг солих бол: BOUQUET_URL, OPENWHEN_URL, WRAPPED_URL
    ============================================================ */
 
-const { readDoc } = require("./_data.js");
+const { readDoc, writeDoc } = require("./_data.js");
 const ordersFn = require("./orders.js");
 
 const json = (status, body) => ({ statusCode: status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(body) });
@@ -121,6 +121,32 @@ exports.handler = async (event) => {
       });
       orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
       return json(200, { ok: true, orders, errors });
+    }
+
+    // Олон захиалгыг нэг дор хаах. Зөвхөн түүнд-ийн захиалгад имэйл явуулахгүй (чимээгүй)
+    if (body.action === "bulk") {
+      const items = (Array.isArray(body.items) ? body.items : []).slice(0, 500);
+      const done = [], failed = [];
+      const zt = items.filter((x) => x.site === "zt" && SITES.zt.statuses[x.status]);
+      if (zt.length) {
+        const doc = await readDoc();
+        for (const x of zt) {
+          const o = (doc.orders || []).find((y) => y.id === x.id);
+          if (o) { o.status = x.status; o.statusUpdatedAt = new Date().toISOString(); done.push(x.id); } else failed.push({ id: x.id, error: "Олдсонгүй" });
+        }
+        await writeDoc(doc);
+      }
+      for (const x of items.filter((y) => y.site !== "zt")) {
+        try {
+          if (!SITES[x.site] || !SITES[x.site].statuses[x.status]) throw new Error("Төлөв буруу");
+          const enc = encodeURIComponent(String(x.id));
+          if (x.site === "kidsbook") await sub("kidsbook", "/.netlify/functions/update-order-status", { method: "POST", body: { id: x.id, status: x.status } });
+          else if (x.site === "bouquet") { const full = await sub("bouquet", `/api/orders/${enc}`); await sub("bouquet", `/api/orders/${enc}`, { method: "PUT", body: { ...full, status: x.status } }); }
+          else await sub(x.site, `/api/orders/${enc}`, { method: "PUT", body: { status: x.status } });
+          done.push(x.id);
+        } catch (e) { failed.push({ id: x.id, error: e.message }); }
+      }
+      return json(200, { ok: true, done: done.length, failed });
     }
 
     const site = body.site, id = String(body.id || "");

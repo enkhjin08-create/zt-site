@@ -1,0 +1,144 @@
+/* ============================================================
+   Нэгдсэн захиалга — бүх сайтын захиалгыг нэг жагсаалтад
+
+   Админ (ADMIN_PIN) энэ Function-оор дамжуулан:
+   - zuvhuntuund.com-ийн өөрийн захиалгууд
+   - bouquet.zuvhuntuund.com (Сонин баглаа)
+   - openwhen.zuvhuntuund.com (Open when)
+   - Бидний он (wrapped)
+   -ын захиалгыг нэгэн зэрэг уншиж, төлөв, төлбөрийг өөрчилнө.
+
+   Дэд сайтуудын нууц үг (тус бүрийн ADMIN_PASS) энд Environment variables-д:
+   - BOUQUET_ADMIN_PASS, OPENWHEN_ADMIN_PASS, WRAPPED_ADMIN_PASS
+   - бүгд ижил бол зөвхөн SUBSITE_ADMIN_PASS тохируулахад хангалттай
+   Хаягуудыг солих бол: BOUQUET_URL, OPENWHEN_URL, WRAPPED_URL
+   ============================================================ */
+
+const { readDoc } = require("./_data.js");
+const ordersFn = require("./orders.js");
+
+const json = (status, body) => ({ statusCode: status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" }, body: JSON.stringify(body) });
+const checkPin = (pin) => typeof process.env.ADMIN_PIN === "string" && process.env.ADMIN_PIN.length > 0 && pin === process.env.ADMIN_PIN;
+const env = (k) => process.env[k] || "";
+
+const SITES = {
+  zt: { name: "Зөвхөн түүнд", statuses: { new: "Шинэ", confirmed: "Баталгаажсан", done: "Дууссан", cancelled: "Цуцалсан" }, closed: ["done", "cancelled"] },
+  bouquet: { name: "Сонин баглаа", url: () => env("BOUQUET_URL") || "https://bouquet.zuvhuntuund.com", pass: () => env("BOUQUET_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin.html#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", done: "Дууссан" }, closed: ["done"] },
+  openwhen: { name: "Open when", url: () => env("OPENWHEN_URL") || "https://openwhen.zuvhuntuund.com", pass: () => env("OPENWHEN_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin.html#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", delivered: "Хүргэсэн" }, closed: ["delivered"] },
+  wrapped: { name: "Бидний он", url: () => env("WRAPPED_URL") || "https://zt-wrapped.netlify.app", pass: () => env("WRAPPED_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", done: "Дууссан", cancelled: "Цуцалсан" }, closed: ["done", "cancelled"] },
+};
+
+async function sub(site, path, opts = {}) {
+  const S = SITES[site];
+  if (!S.pass()) { const e = new Error("Нууц үг тохируулаагүй"); e.code = "nopass"; throw e; }
+  const r = await fetch(S.url() + path, {
+    method: opts.method || "GET",
+    headers: { "x-admin-pass": S.pass(), ...(opts.body ? { "content-type": "application/json" } : {}) },
+    body: opts.body ? JSON.stringify(opts.body) : undefined,
+    signal: AbortSignal.timeout(9000),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { const e = new Error("Нууц үг таарахгүй байна"); e.code = "badpass"; throw e; }
+  if (!r.ok) throw new Error(j.error || `Алдаа (${r.status})`);
+  return j;
+}
+
+// Сайт бүрийн захиалгыг нэг хэлбэрт оруулна
+const row = (site, o) => {
+  const S = SITES[site];
+  return { site, siteName: S.name, statuses: S.statuses, closed: S.closed.includes(o.status), ...o, statusLabel: S.statuses[o.status] || o.status || "—" };
+};
+const loaders = {
+  async zt() {
+    const doc = await readDoc();
+    return (doc.orders || []).map((o) => row("zt", {
+      id: o.id, number: o.orderNumber || "", createdAt: o.createdAt, name: o.customerName || "", phone: o.customerPhone || "",
+      title: [o.container?.name, ...(o.items || []).map((i) => i.name)].filter(Boolean).slice(0, 3).join(", ") || (o.note || "").slice(0, 60),
+      total: Number(o.total) || 0, paid: o.status === "confirmed" || o.status === "done", paidNote: o.customerConfirmedPaid ? "Шилжүүлсэн гэж мэдэгдсэн" : "",
+      delivery: o.deliveryMethod === "pickup" ? "Очиж авна" : "Хүргэлт", status: o.status || "new", link: "",
+    }));
+  },
+  async bouquet() {
+    const { orders } = await sub("bouquet", "/api/orders");
+    const u = SITES.bouquet.url();
+    return orders.map((o) => row("bouquet", {
+      id: o.id, number: o.id, createdAt: o.createdAt, name: o.contact?.name || "", phone: o.contact?.phone || "",
+      title: `Сонин баглаа${o.name ? ` · ${o.name}` : ""}`, total: o.total || 0, paid: !!o.paid, paidNote: o.payMethod === "bank" && !o.paid ? "Дансаар" : "",
+      delivery: o.delivery === "pickup" ? "Очиж авна" : "Хүргэлт", status: o.status || "new", link: SITES.bouquet.admin(u, o.id),
+    }));
+  },
+  async openwhen() {
+    const { orders } = await sub("openwhen", "/api/orders");
+    const u = SITES.openwhen.url();
+    return orders.map((o) => row("openwhen", {
+      id: o.id, number: o.id, createdAt: o.createdAt, name: o.name || "", phone: o.phone || "",
+      title: `Open when · ${o.count || 0} захидал${o.to ? ` · ${o.to}-д` : ""}`, total: o.total || 0, paid: !!o.paid, paidNote: "",
+      delivery: o.delivery === "pickup" ? "Очиж авна" : "Хүргэлт", status: o.status || "new", link: SITES.openwhen.admin(u, o.id),
+    }));
+  },
+  async wrapped() {
+    const { orders } = await sub("wrapped", "/api/orders");
+    const u = SITES.wrapped.url();
+    return orders.map((o) => row("wrapped", {
+      id: o.id, number: o.id, createdAt: o.createdAt, name: o.contact?.name || "", phone: o.contact?.phone || "",
+      title: `Бидний он · ${o.names || ""}${o.kind && o.kind !== "news" ? " · баглаатай" : ""}`, total: o.total || 0, paid: !!o.paid, paidNote: "",
+      delivery: o.delivery === "pickup" ? "Очиж авна" : "Хүргэлт", status: o.status || "new", link: SITES.wrapped.admin(u, o.id), print: `${u}/?print=${o.id}`,
+    }));
+  },
+};
+
+async function ztStatus(pin, id, status) {
+  const r = await ordersFn.handler({ httpMethod: "POST", body: JSON.stringify({ action: "updateStatus", pin, id, status }) });
+  if (r.statusCode !== 200) throw new Error("Төлөв өөрчилж чадсангүй");
+}
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed" });
+  let body;
+  try { body = JSON.parse(event.body || "{}"); } catch { return json(400, { error: "Bad JSON" }); }
+  if (!checkPin(body.pin)) return json(401, { error: "Invalid PIN" });
+
+  try {
+    if (body.action === "list") {
+      const names = Object.keys(loaders);
+      const res = await Promise.allSettled(names.map((n) => loaders[n]()));
+      const orders = [], errors = [];
+      res.forEach((r, i) => {
+        if (r.status === "fulfilled") orders.push(...r.value);
+        else errors.push({ site: names[i], siteName: SITES[names[i]].name, error: r.reason?.message || "Холбогдож чадсангүй", code: r.reason?.code || "" });
+      });
+      orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      return json(200, { ok: true, orders, errors });
+    }
+
+    const site = body.site, id = String(body.id || "");
+    if (!SITES[site] || !id) return json(400, { error: "Сайт эсвэл дугаар буруу" });
+    const enc = encodeURIComponent(id);
+
+    if (body.action === "setStatus") {
+      const status = String(body.status || "");
+      if (!SITES[site].statuses[status]) return json(400, { error: "Төлөв буруу" });
+      if (site === "zt") await ztStatus(body.pin, id, status);
+      else if (site === "bouquet") {
+        // Сонин баглааны PUT бүтэн захиалгыг хүлээж авдаг тул эхлээд уншаад төлвийг нь солино
+        const full = await sub("bouquet", `/api/orders/${enc}`);
+        await sub("bouquet", `/api/orders/${enc}`, { method: "PUT", body: { ...full, status } });
+      } else await sub(site, `/api/orders/${enc}`, { method: "PUT", body: { status } });
+      return json(200, { ok: true });
+    }
+
+    if (body.action === "markPaid") {
+      if (site === "zt") await ztStatus(body.pin, id, "confirmed");
+      else if (site === "bouquet") {
+        const full = await sub("bouquet", `/api/orders/${enc}`);
+        await sub("bouquet", `/api/orders/${enc}`, { method: "PUT", body: { ...full, markPaid: true } });
+      } else await sub(site, `/api/orders/${enc}`, { method: "PUT", body: { paid: true } });
+      return json(200, { ok: true });
+    }
+
+    return json(400, { error: "Unknown action" });
+  } catch (e) {
+    console.error("[hub]", e);
+    return json(502, { error: e.message || "Алдаа гарлаа" });
+  }
+};

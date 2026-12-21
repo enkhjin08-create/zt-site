@@ -8,6 +8,11 @@
   status = 200
 
 [[redirects]]
+  from = "/api/hub"
+  to = "/.netlify/functions/hub"
+  status = 200
+
+[[redirects]]
   from = "/api/orders"
   to = "/.netlify/functions/orders"
   status = 200

@@ -209,7 +209,8 @@ function renderHeader(active){
     `<a href="${href}" class="${active===href ? "active" : ""}">${label}</a>`).join("")
     + `<a href="https://kidsbook.zuvhuntuund.com/" target="_blank" rel="noopener">📖 Хүүхдийн ном</a>`
     + `<a href="https://bouquet.zuvhuntuund.com/" target="_blank" rel="noopener">💐 Сонин баглаа</a>`
-    + `<a href="https://openwhen.zuvhuntuund.com/" target="_blank" rel="noopener">💌 Open When</a>`;
+    + `<a href="https://openwhen.zuvhuntuund.com/" target="_blank" rel="noopener">💌 Open When</a>`
+    + `<a href="https://wrapped.zuvhuntuund.com/" target="_blank" rel="noopener">🗞️ Бидний 2026</a>`;
   const html = `
   <div class="wrap">
     <a href="index.html" class="logo">

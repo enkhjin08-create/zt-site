@@ -133,6 +133,20 @@
   </div>
 
   <div id="orders-tab" style="display:none">
+    <details id="manual-order" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:18px">
+      <summary style="cursor:pointer;font-weight:800">＋ Гараар захиалга нэмэх</summary>
+      <div style="display:grid;gap:8px;margin-top:10px;max-width:480px">
+        <input id="mo-no" placeholder="Захиалгын дугаар (жишээ: ZT157434)">
+        <input id="mo-name" placeholder="Нэр">
+        <input id="mo-phone" placeholder="Утас">
+        <input id="mo-email" placeholder="И-мэйл (заавал биш)">
+        <input id="mo-addr" placeholder="Хаяг (өөрөө авах бол хоосон)">
+        <textarea id="mo-note" rows="3" placeholder="Юу захиалсан, тайлбар"></textarea>
+        <input id="mo-total" type="number" placeholder="Нийт дүн ₮">
+        <label style="font-size:13px"><input id="mo-paid" type="checkbox" checked> Төлбөр орсон (Баталгаажсан болгох)</label>
+        <button class="btn" onclick="addManualOrder()" style="justify-self:start">Нэмэх</button>
+      </div>
+    </details>
     <div id="stat-row" style="display:flex;gap:14px;margin:22px 0 22px;flex-wrap:wrap"></div>
     <div class="filter-pills" id="status-pills"></div>
     <div id="order-list" style="display:flex;flex-direction:column;gap:14px;margin-top:6px"></div>
@@ -933,6 +947,25 @@ function renderDashboard(orders){
       </div>
     </div>`;
   }).join("") || `<p style="font-size:13px;color:var(--ink-faint)">Захиалга байхгүй байна.</p>`;
+}
+
+
+async function addManualOrder(){
+  const v = id => document.getElementById(id).value.trim();
+  const name = v("mo-name"), phone = v("mo-phone");
+  if(!name || !phone){ alert("Нэр, утсаа бөглөнө үү"); return; }
+  const addr = v("mo-addr"), total = Number(v("mo-total")) || 0;
+  try{
+    const res = await submitOrder({
+      orderNumber: v("mo-no"), customerName: name, customerPhone: phone, customerEmail: v("mo-email"),
+      deliveryAddress: addr, deliveryMethod: addr ? "ubcab" : "pickup", note: "[Гараар нэмсэн] " + v("mo-note"),
+      subtotal: total, total
+    });
+    if(document.getElementById("mo-paid").checked) await adminUpdateStatus(adminPin, res.id, "confirmed");
+    ["mo-no","mo-name","mo-phone","mo-email","mo-addr","mo-note","mo-total"].forEach(i => document.getElementById(i).value = "");
+    await loadOrders();
+    alert("Захиалга нэмэгдлээ ✓");
+  }catch(e){ alert("Алдаа: " + (e.message || e)); }
 }
 
 async function loadOrders(){

@@ -812,13 +812,23 @@ async function agreeAndShowBank(){
   // админд аль хэдийн харагдаж байх ёстой. Товч дарахад зөвхөн тэмдэглэгээ нэмнэ,
   // шинэ захиалга дахин үүсгэхгүй (confirmPayment action, доор registerOrder-г үзнэ үү).
   if(!box.orderId){
-    try{
-      const submitRes = await submitOrder(buildOrderObject());
-      box.orderId = submitRes.id;
-      saveBox(box);
-    }catch(e){
-      console.error("[order pre-register error]", e);
-      // Амжилтгүй бол ч UI-г бүү блокло — registerOrder() дээр дахин оролдоно.
+    // Сүлжээний түр алдаанаас хамгаалж 3 удаа оролдоно.
+    let lastErr = null;
+    for(let attempt = 0; attempt < 3 && !box.orderId; attempt++){
+      try{
+        const submitRes = await submitOrder(buildOrderObject());
+        box.orderId = submitRes.id;
+        saveBox(box);
+      }catch(e){
+        lastErr = e;
+        console.error("[order pre-register error]", attempt + 1, e);
+        await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+      }
+    }
+    if(!box.orderId){
+      // Бүртгэгдээгүй бол мөнгө шилжүүлэхийг зөвшөөрөхгүй — захиалга алдагдахаас сэргийлнэ.
+      toast("Захиалга бүртгэгдсэнгүй. Мөнгө шилжүүлэхээс өмнө дахин оролдоно уу 🙏");
+      return;
     }
   }
 

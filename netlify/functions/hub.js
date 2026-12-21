@@ -120,7 +120,10 @@ exports.handler = async (event) => {
         else errors.push({ site: names[i], siteName: SITES[names[i]].name, error: r.reason?.message || "Холбогдож чадсангүй", code: r.reason?.code || "" });
       });
       orders.sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-      return json(200, { ok: true, orders, errors });
+      // Бидний он: хэдэн хос түүхээ хийсэн бэ
+      const stats = {};
+      try { const w = await sub("wrapped", "/api/stats"); stats.wrapped = { total: w.total, today: w.today, week: w.week, paidOrders: w.paidOrders }; } catch (e) {}
+      return json(200, { ok: true, orders, errors, stats });
     }
 
     // Олон захиалгыг нэг дор хаах. Зөвхөн түүнд-ийн захиалгад имэйл явуулахгүй (чимээгүй)

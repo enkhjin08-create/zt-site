@@ -1194,7 +1194,7 @@ const savedPin = sessionStorage.getItem("zt_admin_pin");
 if(savedPin){ adminPin = savedPin; showDashboard(false); }
 
 /* ---------------- Бүх захиалга (бүх сайтын) ---------------- */
-let hubOrders = [];
+let hubOrders = [], hubStats = {};
 const hubEsc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 async function hubApi(payload){
   const r = await fetch("/api/hub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: adminPin, ...payload }) });
@@ -1208,6 +1208,7 @@ async function loadHub(){
   try{
     const d = await hubApi({ action: "list" });
     hubOrders = d.orders || [];
+    hubStats = d.stats || {};
     const err = document.getElementById("hub-err");
     err.style.display = d.errors && d.errors.length ? "" : "none";
     err.innerHTML = (d.errors || []).map(e => `<b>${hubEsc(e.siteName)}:</b> ${hubEsc(e.error)}${e.code === "nopass" || e.code === "badpass" ? " — Netlify дээрх zuvhuntuund төслийн Environment variables-д тухайн сайтын админ нууц үгийг тохируулна уу." : ""}`).join("<br>");
@@ -1220,7 +1221,7 @@ function renderHub(){
   const open = hubOrders.filter(o => !o.closed);
   const by = {};
   open.forEach(o => { by[o.siteName] = (by[o.siteName] || 0) + 1; });
-  document.getElementById("hub-kpi").innerHTML = `<div><b>${open.length}</b>хийх ёстой</div><div><b>${open.filter(o => !o.paid).length}</b>төлбөр хүлээж буй</div>` + Object.entries(by).map(([k, v]) => `<div><b>${v}</b>${hubEsc(k)}</div>`).join("");
+  document.getElementById("hub-kpi").innerHTML = `<div><b>${open.length}</b>хийх ёстой</div><div><b>${open.filter(o => !o.paid).length}</b>төлбөр хүлээж буй</div>` + Object.entries(by).map(([k, v]) => `<div><b>${v}</b>${hubEsc(k)}</div>`).join("") + (hubStats.wrapped ? `<div title="Бидний он сайт дээр хосууд түүхээ хийсэн тоо"><b>${hubStats.wrapped.total}</b>Бидний он: түүх хийсэн хос<br><small>өнөөдөр ${hubStats.wrapped.today}, 7 хоногт ${hubStats.wrapped.week}</small></div>` : "");
   const L = hubOrders.filter(o => (!site || o.site === site)
     && (st === "open" ? !o.closed : st === "closed" ? o.closed : st === "unpaid" ? (!o.paid && !o.closed) : true)
     && (!q || `${o.number} ${o.name} ${o.phone} ${o.title}`.toLowerCase().includes(q)));

@@ -91,4 +91,9 @@ async function writePageviews(pageviews){
   await store.setJSON("views", pageviews);
 }
 
-module.exports = { readDoc, writeDoc, readPageviews, writePageviews };
+// Ноорог захиалга: нэг дугаар = нэг түлхүүр (хоорондоо race condition үүсгэхгүй)
+function draftsStore(){
+  return getStore(storeConfig("zt-drafts"));
+}
+
+module.exports = { readDoc, writeDoc, readPageviews, writePageviews, draftsStore };

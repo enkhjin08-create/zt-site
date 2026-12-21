@@ -811,6 +811,7 @@ async function agreeAndShowBank(){
   // дарахаа мартсан ч захиалгын дэлгэрэнгүй мэдээлэл (юу авах, хаяг, утас)
   // админд аль хэдийн харагдаж байх ёстой. Товч дарахад зөвхөн тэмдэглэгээ нэмнэ,
   // шинэ захиалга дахин үүсгэхгүй (confirmPayment action, доор registerOrder-г үзнэ үү).
+  saveOrderDraft(buildOrderObject()); // нөөц хуулбар — бүртгэл амжилтгүй болсон ч админ сэргээнэ
   if(!box.orderId){
     // Сүлжээний түр алдаанаас хамгаалж 3 удаа оролдоно.
     let lastErr = null;
@@ -881,6 +882,7 @@ async function maybeInitQpay(){
         qpayOrderId = box.orderId;
       }else{
         const orderObj = buildOrderObject();
+        saveOrderDraft(orderObj);
         const submitRes = await submitOrder(orderObj);
         // ⚠️ Сервер тал өөрийн random ID үүсгэдэг тул client-ийн orderObj.id-г БИШ,
         // харин серверийн хариунд буцаж ирсэн id-г ашиглах ЁСТОЙ.

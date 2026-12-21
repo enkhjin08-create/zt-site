@@ -28,6 +28,15 @@ async function submitOrder(order){
   return callOrdersApi({ action: "submit", order });
 }
 
+// Нийтэд нээлттэй — захиалгын нөөц хуулбар (алдаа гарсан үед админ сэргээхэд).
+function saveOrderDraft(order){
+  try{ fetch(ORDERS_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "draft", order }), keepalive: true }).catch(()=>{}); }catch(e){}
+}
+async function adminListDrafts(pin){
+  const data = await callOrdersApi({ action: "listDrafts", pin });
+  return (data && data.drafts) || [];
+}
+
 // Нийтэд нээлттэй — захиалга баталгаажуулахаас өмнө купоны хямдралыг урьдчилан харуулна.
 async function validateCoupon(code){
   return callOrdersApi({ action: "validateCoupon", code });

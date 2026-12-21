@@ -25,7 +25,7 @@
    - action="updateStatus"   → зөвхөн зөв PIN-тэй бол төлөв шинэчилнэ
    ============================================================ */
 
-const { readDoc, writeDoc } = require("./_data.js");
+const { readDoc, writeDoc, draftsStore } = require("./_data.js");
 
 function json(status, body){
   return {
@@ -214,6 +214,31 @@ exports.handler = async (event) => {
   catch(e){ return json(400, { error: "Bad JSON" }); }
 
   try{
+    if(body.action === "draft"){
+      // Нийтэд нээлттэй — захиалагч дансны дэлгэц рүү орохоос өмнө агуулгыг нь нөөцөлнө
+      // (захиалга бүртгэгдэхгүй бол админ ноорогоос сэргээнэ).
+      const order = sanitizeOrder(body.order);
+      if(!/^ZT\d{4,8}$/.test(order.orderNumber)) return json(400, { error: "Bad order number" });
+      await draftsStore().setJSON(order.orderNumber, { draftedAt: new Date().toISOString(), order });
+      return json(200, { ok: true });
+    }
+
+    if(body.action === "listDrafts"){
+      if(!checkPin(body.pin)) return json(401, { error: "Invalid PIN" });
+      const doc = await readDoc();
+      const have = new Set(doc.orders.map(o => o.orderNumber));
+      const store = draftsStore();
+      const { blobs } = await store.list();
+      const out = [];
+      for(const b of blobs){
+        if(have.has(b.key)) continue;
+        const d = await store.get(b.key, { type: "json" });
+        if(d && d.order && Date.now() - new Date(d.draftedAt).getTime() < 14 * 86400000) out.push(d);
+      }
+      out.sort((a,b) => new Date(b.draftedAt) - new Date(a.draftedAt));
+      return json(200, { ok: true, drafts: out });
+    }
+
     if(body.action === "submit"){
       const order = sanitizeOrder(body.order);
       const doc = await readDoc();

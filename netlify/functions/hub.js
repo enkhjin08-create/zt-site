@@ -6,6 +6,7 @@
    - bouquet.zuvhuntuund.com (Сонин баглаа)
    - openwhen.zuvhuntuund.com (Open when)
    - Бидний он (wrapped)
+   - kidsbook.zuvhuntuund.com (Хүүхдийн ном) — PIN нь KIDSBOOK_ADMIN_PIN, байхгүй бол ADMIN_PIN
    -ын захиалгыг нэгэн зэрэг уншиж, төлөв, төлбөрийг өөрчилнө.
 
    Дэд сайтуудын нууц үг (тус бүрийн ADMIN_PASS) энд Environment variables-д:
@@ -25,6 +26,7 @@ const SITES = {
   zt: { name: "Зөвхөн түүнд", statuses: { new: "Шинэ", confirmed: "Баталгаажсан", done: "Дууссан", cancelled: "Цуцалсан" }, closed: ["done", "cancelled"] },
   bouquet: { name: "Сонин баглаа", url: () => env("BOUQUET_URL") || "https://bouquet.zuvhuntuund.com", pass: () => env("BOUQUET_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin.html#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", done: "Дууссан" }, closed: ["done"] },
   openwhen: { name: "Open when", url: () => env("OPENWHEN_URL") || "https://openwhen.zuvhuntuund.com", pass: () => env("OPENWHEN_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin.html#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", delivered: "Хүргэсэн" }, closed: ["delivered"] },
+  kidsbook: { name: "Хүүхдийн ном", url: () => env("KIDSBOOK_URL") || "https://kidsbook.zuvhuntuund.com", pass: () => env("KIDSBOOK_ADMIN_PIN") || env("ADMIN_PIN"), header: "x-admin-pin", admin: (u) => `${u}/admin`, statuses: { new: "Шинэ", paid: "Төлсөн", completed: "Дууссан", cancelled: "Цуцалсан" }, closed: ["completed", "cancelled"] },
   wrapped: { name: "Бидний он", url: () => env("WRAPPED_URL") || "https://zt-wrapped.netlify.app", pass: () => env("WRAPPED_ADMIN_PASS") || env("SUBSITE_ADMIN_PASS"), admin: (u, id) => `${u}/admin#${id}`, statuses: { new: "Шинэ", printed: "Хэвлэсэн", done: "Дууссан", cancelled: "Цуцалсан" }, closed: ["done", "cancelled"] },
 };
 
@@ -33,7 +35,7 @@ async function sub(site, path, opts = {}) {
   if (!S.pass()) { const e = new Error("Нууц үг тохируулаагүй"); e.code = "nopass"; throw e; }
   const r = await fetch(S.url() + path, {
     method: opts.method || "GET",
-    headers: { "x-admin-pass": S.pass(), ...(opts.body ? { "content-type": "application/json" } : {}) },
+    headers: { [S.header || "x-admin-pass"]: S.pass(), ...(opts.body ? { "content-type": "application/json" } : {}) },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
     signal: AbortSignal.timeout(9000),
   });
@@ -74,6 +76,16 @@ const loaders = {
       id: o.id, number: o.id, createdAt: o.createdAt, name: o.name || "", phone: o.phone || "",
       title: `Open when · ${o.count || 0} захидал${o.to ? ` · ${o.to}-д` : ""}`, total: o.total || 0, paid: !!o.paid, paidNote: "",
       delivery: o.delivery === "pickup" ? "Очиж авна" : "Хүргэлт", status: o.status || "new", link: SITES.openwhen.admin(u, o.id),
+    }));
+  },
+  async kidsbook() {
+    const { orders } = await sub("kidsbook", "/.netlify/functions/list-orders");
+    const u = SITES.kidsbook.url();
+    return orders.map((o) => row("kidsbook", {
+      id: o.id, number: o.orderNumber || o.id, createdAt: o.createdAt, name: o.customerEmail || "", phone: o.contactPhone || "",
+      title: `Хүүхдийн ном · ${o.childName || "нэргүй"}${o.totalPages ? ` · ${o.pageCount || 0}/${o.totalPages} хуудас` : ""}`,
+      total: Number(o.price) || 0, paid: o.status === "paid" || o.status === "completed", paidNote: o.paymentClaimedAt ? "Төлсөн гэж мэдэгдсэн" : "",
+      delivery: o.contactAddress ? "Хүргэлт" : "", status: o.status || "new", link: SITES.kidsbook.admin(u),
     }));
   },
   async wrapped() {
@@ -119,6 +131,7 @@ exports.handler = async (event) => {
       const status = String(body.status || "");
       if (!SITES[site].statuses[status]) return json(400, { error: "Төлөв буруу" });
       if (site === "zt") await ztStatus(body.pin, id, status);
+      else if (site === "kidsbook") await sub("kidsbook", "/.netlify/functions/update-order-status", { method: "POST", body: { id, status } });
       else if (site === "bouquet") {
         // Сонин баглааны PUT бүтэн захиалгыг хүлээж авдаг тул эхлээд уншаад төлвийг нь солино
         const full = await sub("bouquet", `/api/orders/${enc}`);
@@ -129,6 +142,7 @@ exports.handler = async (event) => {
 
     if (body.action === "markPaid") {
       if (site === "zt") await ztStatus(body.pin, id, "confirmed");
+      else if (site === "kidsbook") await sub("kidsbook", "/.netlify/functions/update-order-status", { method: "POST", body: { id, status: "paid" } });
       else if (site === "bouquet") {
         const full = await sub("bouquet", `/api/orders/${enc}`);
         await sub("bouquet", `/api/orders/${enc}`, { method: "PUT", body: { ...full, markPaid: true } });

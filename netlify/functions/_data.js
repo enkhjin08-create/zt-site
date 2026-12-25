@@ -51,7 +51,9 @@ function storeConfig(name){
 }
 
 function mainStore(){
-  return getStore(storeConfig("zt-data"));
+  // strong: админ дээр өөрчилсөн төлөв нэгдсэн жагсаалтад шууд харагдана
+  const c = storeConfig("zt-data");
+  return getStore(typeof c === "string" ? { name: c, consistency: "strong" } : { ...c, consistency: "strong" });
 }
 
 function pageviewsStore(){

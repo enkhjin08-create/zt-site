@@ -1254,6 +1254,16 @@ document.addEventListener("click", async e => {
   try{ await hubApi({ action: "markPaid", site: o.site, id: o.id }); await loadHub(); }
   catch(err){ b.disabled = false; document.getElementById("hub-msg").textContent = "Өөрчилж чадсангүй: " + err.message; }
 });
+/* Бусад админ дээр өөрчилсөн төлөв автоматаар шинэчлэгдэнэ: хуудас руу буцахад болон 30 секунд тутам */
+let hubBusy = false;
+async function hubAuto(){
+  const t = document.getElementById("hub-tab");
+  if(hubBusy || !t || t.style.display === "none" || document.hidden || document.activeElement?.closest?.("#hub-tab select")) return;
+  hubBusy = true; try{ await loadHub(); }catch(e){} hubBusy = false;
+}
+document.addEventListener("visibilitychange", hubAuto);
+window.addEventListener("focus", hubAuto);
+setInterval(hubAuto, 30000);
 ["hub-site", "hub-st"].forEach(id => document.getElementById(id).addEventListener("change", renderHub));
 document.getElementById("hub-q").addEventListener("input", renderHub);
 

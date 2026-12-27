@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мини зургийн цомог — Зөвхөн түүнд</title>
+<meta name="description" content="Хамгийн дотно дурсамжаа түлхүүрийнхээ оосорт. 4–12 хуудастай, таны зурагтай мини цомог. 29,900₮-с.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Мини зургийн цомог — Зөвхөн түүнд">
+<meta property="og:description" content="Таны зурагтай мини цомог түлхүүрийн оосор. 29,900₮-с.">
+<meta property="og:image" content="https://zuvhuntuund.com/images/uploads/og-image.png">
+<meta property="og:site_name" content="Зөвхөн түүнд">
+<meta property="product:price:amount" content="29900">
+<meta property="product:price:currency" content="MNT">
+<link rel="icon" type="image/png" href="assets/images/logo-icon-64.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .kb{ max-width: 1080px; margin: 0 auto; padding: 8px 20px 64px; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 32px; align-items:start; }
+  @media (max-width: 860px){ .kb{ grid-template-columns: minmax(0,1fr); gap: 20px; padding: 8px 16px 48px; } }
+  .kb-stage{ position: sticky; top: 16px; background: var(--blush); border-radius: 26px; padding: 28px 20px; display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; }
+  @media (max-width: 860px){ .kb-stage{ position: static; } }
+  .kb-stage h1{ margin:0; font-size: clamp(26px, 4vw, 36px); line-height:1.15; }
+  .kb-book{ position:relative; display:flex; align-items:stretch; margin: 40px 0 8px; }
+  .kb-ring{ position:absolute; left:18px; top:-36px; width:32px; height:32px; border-radius:999px; border:5px solid #c9c9c9; }
+  .kb-link{ position:absolute; left:31px; top:-8px; width:6px; height:14px; background:#c9c9c9; border-radius:3px; }
+  .kb-cover{ width:172px; height:210px; border-radius:14px; display:flex; align-items:center; justify-content:center; padding:16px; box-shadow: inset -6px 0 0 rgba(0,0,0,.08); transition: background .2s; }
+  .kb-cover span{ font-weight:700; font-size:22px; line-height:1.2; word-break: break-word; }
+  .kb-spine{ height:200px; align-self:center; background: repeating-linear-gradient(90deg,#fff 0 2px,#e8e2d6 2px 3px); border-radius:0 6px 6px 0; transition: width .2s; }
+  .kb-card{ background:#fff; border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:12px; margin-bottom:14px; }
+  .kb-card h2{ margin:0; font-size:19px; font-weight:500; }
+  .kb-muted{ margin:0; font-size:14px; color: var(--sage); }
+  .kb-pages{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+  @media (max-width: 420px){ .kb-pages{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .kb-opt{ min-height:62px; border-radius:16px; border:2px solid var(--blush); background:#fff; font:inherit; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  .kb-opt b{ font-weight:500; font-size:15px; } .kb-opt small{ font-size:13px; }
+  .kb-opt[aria-pressed="true"]{ border-color:#000; background: var(--blush); }
+  .kb-swatches{ display:flex; flex-wrap:wrap; gap:12px; }
+  .kb-sw{ width:48px; height:48px; border-radius:999px; border:2px solid #fff; box-shadow:0 0 0 2px #e0d8ca; cursor:pointer; }
+  .kb-sw[aria-pressed="true"]{ box-shadow:0 0 0 2px #000; }
+  .kb-slots{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:8px; }
+  .kb-slot{ position:relative; aspect-ratio: 29/35; border-radius:8px; border:2px dashed var(--blush); background: var(--paper); overflow:hidden; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; font:inherit; color: var(--sage); padding:0; }
+  .kb-slot img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .kb-slot.filled{ border-style:solid; border-color: var(--sage); }
+  .kb-slot .n{ position:absolute; left:4px; top:4px; background:rgba(255,255,255,.9); border-radius:999px; font-size:11px; font-weight:700; padding:1px 6px; color:#000; }
+  .kb-row{ display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap:10px; }
+  @media (max-width: 480px){ .kb-row{ grid-template-columns: minmax(0,1fr); } }
+  .kb-input{ width:100%; height:48px; border-radius:10px; border:1.5px solid var(--sage); padding:0 12px; font:inherit; font-size:16px; background: var(--paper); }
+  .kb-input:focus-visible, .kb-opt:focus-visible, .kb-sw:focus-visible, .kb-slot:focus-visible{ outline:2px solid var(--sage); outline-offset:2px; }
+  .kb-total{ background: var(--sage); color:#fff; border-radius:20px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+  .kb-total .sum{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .kb-total .price{ font-size:28px; font-weight:700; color:#fff; }
+  .kb-pay{ min-height:54px; border-radius:16px; background: var(--ribbon); color:#000; border:0; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  .kb-pay:disabled{ opacity:.6; cursor:wait; }
+  .kb-note{ font-size:14px; background: var(--blush); border-radius:10px; padding:10px 12px; margin:0; }
+  .kb-qr{ background:#fff; color:#000; border-radius:16px; padding:16px; text-align:center; }
+  .kb-qr img.qr{ width:220px; max-width:100%; }
+  .kb-banks{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:10px; }
+  .kb-banks a{ width:64px; display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none; color:var(--ink-soft); font-size:10px; }
+  .kb-banks img{ width:40px; height:40px; border-radius:10px; }
+</style>
+</head>
+<body>
+<header class="site-header"></header>
+
+<main class="kb">
+  <section class="kb-stage" aria-label="Урьдчилсан харагдац">
+    <span style="font-size:14px;font-weight:500;background:var(--paper);border-radius:999px;padding:6px 12px">Шинэ · 3D хэвлэл</span>
+    <h1>Дурсамжаа түлхүүрийнхээ оосорт</h1>
+    <div class="kb-book" role="img" aria-label="Таны сонгосон цомгийн харагдац">
+      <div class="kb-ring" aria-hidden="true"></div><div class="kb-link" aria-hidden="true"></div>
+      <div class="kb-cover" id="cover"><span id="cover-text"></span></div>
+      <div class="kb-spine" id="spine" aria-hidden="true"></div>
+    </div>
+    <p style="margin:0;font-size:14px">Хуудас бүрт таны нэг зураг · соронзон түгжээтэй</p>
+    <p style="margin:0;font-size:15px;max-width:26em">Жижигхэн номын хэлбэртэй цомог. Нээхэд хуудас бүр нь нэг нэгээрээ гулсаж дэлгэгдэнэ.</p>
+  </section>
+
+  <div>
+    <section class="kb-card">
+      <h2>1. Хуудасны тоо</h2>
+      <div class="kb-pages" id="pages"></div>
+    </section>
+
+    <section class="kb-card">
+      <h2>2. Хавтасны өнгө</h2>
+      <div class="kb-swatches" id="colors"></div>
+      <p class="kb-muted" id="color-name"></p>
+    </section>
+
+    <section class="kb-card">
+      <h2>3. Хавтсан дээрх бичиг</h2>
+      <label for="text" style="font-size:14px;font-weight:500">Нэр, огноо эсвэл үсэг (заавал биш)</label>
+      <input id="text" class="kb-input" maxlength="20" placeholder="Жишээ нь: Б + Т" autocomplete="off">
+      <p class="kb-muted"><span id="text-count">0</span> / 20 тэмдэгт</p>
+    </section>
+
+    <section class="kb-card">
+      <h2>4. Зургаа оруулах</h2>
+      <p class="kb-muted"><span id="need">6</span> зураг · 2.9 × 3.5 см харьцаагаар голоос нь тайрна</p>
+      <div class="kb-slots" id="slots"></div>
+      <input type="file" id="file" accept="image/*" hidden>
+    </section>
+
+    <section class="kb-card">
+      <h2>5. Холбоо барих, хүргэлт</h2>
+      <div class="kb-row">
+        <div><label for="c-name" style="font-size:14px;font-weight:500">Нэр</label><input id="c-name" class="kb-input" autocomplete="name"></div>
+        <div><label for="c-phone" style="font-size:14px;font-weight:500">Утас</label><input id="c-phone" class="kb-input" inputmode="tel" autocomplete="tel"></div>
+      </div>
+      <div><label for="c-email" style="font-size:14px;font-weight:500">Имэйл</label><input id="c-email" class="kb-input" type="email" autocomplete="email"></div>
+      <div class="kb-pages" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="delivery"></div>
+      <div id="addr-wrap"><label for="c-addr" style="font-size:14px;font-weight:500">Хүргэх хаяг</label><input id="c-addr" class="kb-input" autocomplete="street-address" placeholder="Дүүрэг, хороо, байр, тоот"></div>
+    </section>
+
+    <section class="kb-total" id="total-box">
+      <div class="sum"><span id="summary"></span><span class="price" id="price"></span></div>
+      <p style="margin:0;font-size:14px;color:var(--blush)">Захиалснаас хойш 3–5 хоногт бэлэн болно</p>
+      <button class="kb-pay" id="pay">QPay-ээр захиалах</button>
+      <p id="status" style="margin:0;font-size:14px" role="status" aria-live="polite"></p>
+      <div id="qr" class="kb-qr" hidden></div>
+    </section>
+
+    <p class="kb-note" style="margin-top:14px">Жижиг соронзтой тул 3-аас доош насны хүүхдэд тохиромжгүй.</p>
+  </div>
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/orders.js"></script>
+<script>
+renderHeader("keybook.html");
+renderFooter();
+
+const PRICES = { 4: 29900, 6: 34900, 8: 39900, 12: 49900 };
+const DELIVERY_FEE = 8000;
+const COLORS = [
+  { id: "pink",   name: "Ягаан",        hex: "#ff6698", ink: "#000" },
+  { id: "rose",   name: "Цайвар ягаан", hex: "#efb8c3", ink: "#000", edge: "#ff6698" },
+  { id: "cream",  name: "Цөцгий",       hex: "#fbf4e8", ink: "#0f4b42", edge: "#0f4b42" },
+  { id: "forest", name: "Ногоон",       hex: "#0f4b42", ink: "#fff" },
+  { id: "sky",    name: "Цэнхэр",       hex: "#9cc7e8", ink: "#000" },
+  { id: "black",  name: "Хар",          hex: "#1a1a1a", ink: "#fff" }
+];
+const fmt = (n) => n.toLocaleString("en-US") + "₮";
+const $ = (id) => document.getElementById(id);
+
+// Сонголтоо хадгална (зураг биш — зураг зөвхөн энэ хуудсанд)
+const saved = JSON.parse(localStorage.getItem("zt-keybook") || "{}");
+const st = {
+  pages: PRICES[saved.pages] ? saved.pages : 6,
+  color: COLORS.some(c => c.id === saved.color) ? saved.color : "pink",
+  text: typeof saved.text === "string" ? saved.text.slice(0, 20) : "",
+  delivery: saved.delivery === "pickup" ? "pickup" : "ship",
+  draft: /^[a-z0-9]{16,40}$/.test(saved.draft || "") ? saved.draft : newDraftId(),
+  photos: []   // { blob, url }
+};
+function newDraftId(){ return Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, "0")).join("").slice(0, 24); }
+function persist(){ localStorage.setItem("zt-keybook", JSON.stringify({ pages: st.pages, color: st.color, text: st.text, delivery: st.delivery, draft: st.draft })); }
+const color = () => COLORS.find(c => c.id === st.color);
+const total = () => PRICES[st.pages] + (st.delivery === "ship" ? DELIVERY_FEE : 0);
+
+function render(){
+  const c = color();
+  $("cover").style.background = c.hex;
+  $("cover").style.border = c.edge ? "2px solid " + c.edge : "0";
+  $("cover-text").style.color = c.ink;
+  $("cover-text").textContent = st.text || "<3";
+  $("spine").style.width = (6 + st.pages * 2) + "px";
+
+  $("pages").innerHTML = Object.keys(PRICES).map(n => `<button class="kb-opt" data-p="${n}" aria-pressed="${+n === st.pages}"><b>${n} хуудас</b><small>${fmt(PRICES[n])}</small></button>`).join("");
+  $("colors").innerHTML = COLORS.map(x => `<button class="kb-sw" data-c="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === st.color}" style="background:${x.hex}"></button>`).join("");
+  $("color-name").textContent = "Сонгосон: " + c.name;
+  $("text-count").textContent = st.text.length;
+  $("need").textContent = st.pages;
+
+  st.photos.length = st.pages; // хуудас багасвал илүү зургийг хасна
+  $("slots").innerHTML = Array.from({ length: st.pages }, (_, i) => {
+    const p = st.photos[i];
+    return `<button class="kb-slot${p ? " filled" : ""}" data-i="${i}" aria-label="${i + 1}-р зураг ${p ? "солих" : "нэмэх"}">${p ? `<img src="${p.url}" alt=""><span class="n">${i + 1}</span>` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span style="font-size:13px;font-weight:500">${i + 1}</span>`}</button>`;
+  }).join("");
+
+  $("delivery").innerHTML = [["ship", "Хүргэлт", fmt(DELIVERY_FEE)], ["pickup", "Очиж авах", "Orchlon, 312 тоот"]]
+    .map(([k, a, b]) => `<button class="kb-opt" data-d="${k}" aria-pressed="${st.delivery === k}"><b>${a}</b><small>${b}</small></button>`).join("");
+  $("addr-wrap").hidden = st.delivery !== "ship";
+
+  $("summary").textContent = `${st.pages} хуудас · ${c.name}` + (st.delivery === "ship" ? " · хүргэлттэй" : "");
+  $("price").textContent = fmt(total());
+  persist();
+}
+
+$("pages").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if(b){ st.pages = +b.dataset.p; render(); } });
+$("colors").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if(b){ st.color = b.dataset.c; render(); } });
+$("delivery").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if(b){ st.delivery = b.dataset.d; render(); } });
+$("text").value = st.text;
+$("text").addEventListener("input", e => { st.text = e.target.value.slice(0, 20); $("cover-text").textContent = st.text || "<3"; $("text-count").textContent = st.text.length; persist(); });
+
+// Зураг: 29×35 харьцаагаар голоос нь тайрч, 580×700 JPEG болгож шахна
+let slotIndex = 0;
+$("slots").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if(b){ slotIndex = +b.dataset.i; $("file").value = ""; $("file").click(); } });
+$("file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+    const W = 580, H = 700, r = W / H;
+    let sw = bmp.width, sh = bmp.height;
+    if(sw / sh > r) sw = sh * r; else sh = sw / r;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    cv.getContext("2d").drawImage(bmp, (bmp.width - sw) / 2, (bmp.height - sh) / 2, sw, sh, 0, 0, W, H);
+    const blob = await new Promise(res => cv.toBlob(res, "image/jpeg", 0.85));
+    if(st.photos[slotIndex]) URL.revokeObjectURL(st.photos[slotIndex].url);
+    st.photos[slotIndex] = { blob, url: URL.createObjectURL(blob), uploaded: false };
+    render();
+  }catch(err){ toast("Энэ зургийг уншиж чадсангүй. Өөр зураг сонгоно уу 🙏"); }
+});
+
+const toB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
+
+let orderId = null, invoiceId = null, pollTimer = null;
+$("pay").addEventListener("click", async () => {
+  const name = $("c-name").value.trim(), phone = $("c-phone").value.trim(), email = $("c-email").value.trim(), addr = $("c-addr").value.trim();
+  const missing = Array.from({ length: st.pages }, (_, i) => i).filter(i => !st.photos[i]);
+  if(missing.length){ toast(`${missing.length} зураг дутуу байна 📸`); $("slots").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  if(!name || !phone){ toast("Нэр, утасны дугаараа бөглөнө үү 🙏"); return; }
+  if(!email.includes("@")){ toast("Зөв имэйл хаягаа бөглөнө үү 🙏"); return; }
+  if(st.delivery === "ship" && !addr){ toast("Хүргэх хаягаа бөглөнө үү 🙏"); return; }
+
+  const btn = $("pay"); btn.disabled = true;
+  try{
+    for(let i = 0; i < st.pages; i++){
+      if(st.photos[i].uploaded) continue;
+      $("status").textContent = `Зураг илгээж байна… ${i + 1}/${st.pages}`;
+      const r = await fetch("/api/keybook", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "upload", draft: st.draft, index: i + 1, content: await toB64(st.photos[i].blob) }) });
+      if(!r.ok) throw new Error("upload");
+      st.photos[i].uploaded = true;
+    }
+
+    const c = color(), sub = PRICES[st.pages], fee = st.delivery === "ship" ? DELIVERY_FEE : 0;
+    const orderNumber = "ZT" + Date.now().toString().slice(-6);
+    const order = {
+      orderNumber, customerName: name, customerPhone: phone, customerEmail: email,
+      deliveryAddress: st.delivery === "ship" ? addr : "", deliveryMethod: st.delivery === "pickup" ? "pickup" : "",
+      items: [{ id: 0, name: `Мини цомог · ${st.pages} хуудас · ${c.name}`, price: sub, image: "" }],
+      keybook: { pages: st.pages, color: c.name, text: st.text, draft: st.draft },
+      note: st.text ? `Хавтасны бичиг: ${st.text}` : "",
+      subtotal: sub, deliveryFee: fee, total: sub + fee
+    };
+    if(!orderId){
+      $("status").textContent = "Захиалга бүртгэж байна…";
+      saveOrderDraft(order);
+      orderId = (await submitOrder(order)).id;
+    }
+
+    $("status").textContent = "QPay нэхэмжлэх үүсгэж байна…";
+    const q = await fetch("/api/qpay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "createInvoice", orderNumber: orderNumber + "-" + Date.now().toString(36), amount: sub + fee, description: `Мини цомог №${orderNumber}` }) }).then(r => r.json());
+    if(!q.ok) throw new Error("qpay");
+    invoiceId = q.invoiceId;
+    $("qr").hidden = false;
+    $("qr").innerHTML = `<p style="margin:0 0 8px;font-weight:700">Захиалга №${escapeHTML(orderNumber)}</p><img class="qr" src="data:image/png;base64,${q.qrImage}" alt="QPay QR код"><div class="kb-banks">${(q.urls || []).slice(0, 8).map(u => `<a href="${escapeHTML(u.link)}" target="_blank" rel="noopener"><img src="${escapeHTML(u.logo)}" alt=""><span>${escapeHTML(u.description || u.name || "")}</span></a>`).join("")}</div>`;
+    btn.hidden = true;
+    $("status").textContent = "Банкны аппаараа QR уншуулж төлнө үү. Төлбөр ормогц энд мэдэгдэнэ.";
+    pollTimer = setInterval(async () => {
+      try{
+        const d = await fetch("/api/qpay", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "checkAndConfirm", invoiceId, orderId }) }).then(r => r.json());
+        if(d.ok && d.paid){
+          clearInterval(pollTimer);
+          $("qr").innerHTML = `<p style="margin:0;font-size:18px;font-weight:700">✅ Төлбөр баталгаажлаа!</p><p style="margin:8px 0 0">Таны цомгийг 3–5 хоногт бэлдэнэ. Баярлалаа 💗</p>`;
+          $("status").textContent = "";
+          localStorage.removeItem("zt-keybook");
+        }
+      }catch(e){}
+    }, 3000);
+  }catch(e){
+    console.error(e);
+    btn.disabled = false;
+    $("status").textContent = orderId
+      ? "QPay түр ажиллахгүй байна. Захиалга тань бүртгэгдсэн, Messenger-ээр бидэнтэй холбогдоорой."
+      : "Илгээхэд алдаа гарлаа. Дахин оролдоно уу.";
+  }
+});
+
+render();
+</script>
+</body>
+</html>

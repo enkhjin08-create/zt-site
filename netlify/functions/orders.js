@@ -92,6 +92,12 @@ function sanitizeOrder(input){
     deliveryQuote: num(input.deliveryQuote),
     deliveryLat: num(input.deliveryLat),
     deliveryLng: num(input.deliveryLng),
+    keybook: (input.keybook && typeof input.keybook === "object") ? {
+      pages: [4, 6, 8, 12].includes(num(input.keybook.pages)) ? num(input.keybook.pages) : 0,
+      color: str(input.keybook.color, 30),
+      text: str(input.keybook.text, 20),
+      draft: /^[a-z0-9]{16,40}$/.test(String(input.keybook.draft || "")) ? String(input.keybook.draft) : ""
+    } : null,
     couponCode: str(input.couponCode, 30).toUpperCase(),
     discount: 0,
     total: num(input.total),
@@ -126,6 +132,7 @@ async function sendOrderNotificationEmail(order){
       <p><b>Хүлээн авагч:</b> ${escapeHtml(order.recipient)}</p>
       ${order.container ? `<p><b>Сав:</b> ${escapeHtml(order.container.name)} (${order.container.price.toLocaleString()}₮)</p>` : ""}
       <table style="width:100%;border-collapse:collapse;margin-top:10px">${itemsHtml}</table>
+      ${order.keybook ? `<p style="margin-top:10px;background:#FFEAF1;padding:8px 12px;border-radius:8px"><b>📸 Мини цомог:</b> ${order.keybook.pages} хуудас · ${escapeHtml(order.keybook.color)} · бичиг: "${escapeHtml(order.keybook.text || "—")}"<br>Зургийг keybook-print.html дээрээс хэвлэнэ.</p>` : ""}
       ${order.message ? `<p style="margin-top:10px"><b>Зурвас:</b> "${escapeHtml(order.message)}"</p>` : ""}
       ${order.note ? `<p style="margin-top:10px;background:#FFF4D6;padding:8px 12px;border-radius:8px"><b>Нэмэлт тайлбар:</b> ${escapeHtml(order.note)}</p>` : ""}
       ${order.couponCode ? `<p><b>Купон:</b> ${escapeHtml(order.couponCode)} (-${(order.discount||0).toLocaleString()}₮)</p>` : ""}

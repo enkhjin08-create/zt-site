@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Мини цомог — хэвлэх</title>
+<style>
+  body{ margin:0; font-family: system-ui, sans-serif; background:#fbf4e8; color:#000; }
+  .bar{ padding:16px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input, select, button{ font:inherit; font-size:16px; height:44px; border-radius:10px; border:1.5px solid #0f4b42; padding:0 12px; background:#fff; }
+  button{ background:#ff6698; border-color:#ff6698; font-weight:700; cursor:pointer; }
+  #msg{ padding:0 16px; color:#0f4b42; }
+  .sheet{ background:#fff; width:210mm; min-height:297mm; margin:16px auto; padding:12mm; box-sizing:border-box; }
+  .head{ font-size:12pt; margin-bottom:6mm; line-height:1.5; }
+  .grid{ display:flex; flex-wrap:wrap; gap:4mm; }
+  .ph{ position:relative; width:29mm; height:35mm; }
+  .ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ph::after{ content:""; position:absolute; inset:0; border:0.15mm solid #999; pointer-events:none; }
+  .ph span{ position:absolute; left:0; bottom:-4mm; font-size:7pt; color:#666; }
+  @media print{ .bar, #msg{ display:none; } body{ background:#fff; } .sheet{ margin:0; } @page{ size:A4; margin:0; } }
+</style>
+</head>
+<body>
+<div class="bar">
+  <label for="pin">PIN</label><input id="pin" type="password" autocomplete="current-password">
+  <button id="load">Захиалгууд</button>
+  <select id="list" aria-label="Захиалга сонгох" hidden></select>
+  <button id="print" hidden>Хэвлэх</button>
+</div>
+<p id="msg" role="status"></p>
+<div id="out"></div>
+
+<script src="assets/orders.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let orders = [];
+$("pin").value = sessionStorage.getItem("zt-pin") || "";
+
+$("load").onclick = async () => {
+  $("msg").textContent = "Уншиж байна…";
+  try{
+    const pin = $("pin").value; sessionStorage.setItem("zt-pin", pin);
+    orders = (await adminListOrders(pin)).filter(o => o.keybook && o.keybook.draft).reverse();
+    $("list").innerHTML = orders.map((o, i) => `<option value="${i}">№${esc(o.orderNumber)} · ${esc(o.customerName)} · ${o.keybook.pages} хуудас · ${esc(o.status)}</option>`).join("");
+    $("list").hidden = !orders.length;
+    $("msg").textContent = orders.length ? "" : "Мини цомгийн захиалга алга.";
+    if(orders.length) show(0);
+  }catch(e){ $("msg").textContent = "PIN буруу эсвэл алдаа гарлаа."; }
+};
+$("list").onchange = (e) => show(+e.target.value);
+$("print").onclick = () => window.print();
+
+async function show(i){
+  const o = orders[i]; $("out").innerHTML = ""; $("print").hidden = true;
+  $("msg").textContent = "Зураг татаж байна…";
+  const r = await fetch("/api/keybook", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "get", pin: $("pin").value, draft: o.keybook.draft }) }).then(r => r.json()).catch(() => ({}));
+  if(!r.ok){ $("msg").textContent = "Зураг татаж чадсангүй."; return; }
+  const photos = r.photos.slice(0, o.keybook.pages);
+  $("out").innerHTML = `<div class="sheet">
+    <div class="head"><b>№${esc(o.orderNumber)}</b> · ${esc(o.customerName)} · ${esc(o.customerPhone)}<br>
+    ${o.keybook.pages} хуудас · хавтас: <b>${esc(o.keybook.color)}</b> · бичиг: <b>${esc(o.keybook.text || "—")}</b><br>
+    <small>Зураг бүр 29 × 35 мм. Нимгэн хүрээгээр нь хайчилна.</small></div>
+    <div class="grid">${photos.map((p, k) => `<div class="ph">${p ? `<img src="${p}" alt="">` : ""}<span>${k + 1}</span></div>`).join("")}</div>
+  </div>`;
+  const missing = photos.filter(p => !p).length;
+  $("msg").textContent = missing ? `${missing} зураг дутуу байна.` : "";
+  $("print").hidden = false;
+}
+</script>
+</body>
+</html>

@@ -23,6 +23,16 @@
   status = 200
 
 [[redirects]]
+  from = "/api/keybook"
+  to = "/.netlify/functions/keybook"
+  status = 200
+
+[[redirects]]
+  from = "/keybook"
+  to = "/keybook.html"
+  status = 200
+
+[[redirects]]
   from = "/api/upload"
   to = "/.netlify/functions/upload"
   status = 200

@@ -1011,6 +1011,7 @@ const PRODUCTS = [
   {
     "id": 424682,
     "image": "https://zuvhuntuund.com/images/uploads/pic-424682.jpg",
+    "images": ["https://zuvhuntuund.com/images/uploads/pic-424682.jpg", "https://zuvhuntuund.com/images/uploads/pic-424682-front.jpg"],
     "name": "Two of us хос аяга",
     "price": 53000,
     "oldPrice": null,

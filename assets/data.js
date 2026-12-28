@@ -1010,8 +1010,8 @@ const PRODUCTS = [
   },
   {
     "id": 424682,
-    "image": "https://zuvhuntuund.com/images/uploads/pic-424682.jpg",
-    "images": ["https://zuvhuntuund.com/images/uploads/pic-424682.jpg", "https://zuvhuntuund.com/images/uploads/pic-424682-front.jpg"],
+    "image": "https://zuvhuntuund.com/images/uploads/pic-424682-front.jpg",
+    "images": ["https://zuvhuntuund.com/images/uploads/pic-424682-front.jpg", "https://zuvhuntuund.com/images/uploads/pic-424682.jpg"],
     "name": "Two of us хос аяга",
     "price": 53000,
     "oldPrice": null,

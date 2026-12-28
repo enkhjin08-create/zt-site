@@ -233,6 +233,94 @@ const PRODUCTS = [
     "url": ""
   },
   {
+    "id": 1795000000008,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-8.jpg",
+    "name": "Meowie багц #8 – Хар Куроми муур",
+    "price": 58000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Mofusand × Куроми хүүхэлдэй, Meowie муурын хар сарвуутай хавчаар, хар сувдан зүүлт, 2027 календарь, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000009,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-9.jpg",
+    "name": "Meowie багц #9 – Ногоон шинэ жил",
+    "price": 62000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Алтан тамгатай ногоон 2027 дэвтэр, шинэ жилийн гацуур хүүхэлдэй үзэг, Meowie нүдний шилтэй муурын хавчаар, Mofusand × Sanrio Blind box, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000010,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-10.jpg",
+    "name": "Meowie багц #10 – Хайртай",
+    "price": 45000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: \"ХАЙРТАЙ\" үгийн тоглоом карт, Hello Kitty сам толь, Scrunchie, Hello Kitty зөөлөн түрийвч, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000011,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-11.jpg",
+    "name": "Meowie багц #11 – Нил ягаан Куроми",
+    "price": 58000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Нил ягаан Куроми малгайтай Mofusand хүүхэлдэй, Luck Kitten картын түрийвч, Meowie ягаан муурын хавчаар, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000012,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-12.jpg",
+    "name": "Meowie багц #12 – Багет барьсан далайчин",
+    "price": 52000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Багет барьсан далайчин муур хүүхэлдэй, Sweet Delight наалттай цаас, муурын чихтэй картын тохойвч, Meowie хавчаар, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000013,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-13.jpg",
+    "name": "Meowie багц #13 – Cute Kitten",
+    "price": 48000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Cute Kitten ягаан торгон түрийвч, бэсрэг чимэг зүүлт, Mofusand HIPPERS Blind box, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000014,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-14.jpg",
+    "name": "Meowie багц #14 – Солонго малгайт муур",
+    "price": 55000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Солонгон малгайтай муур хүүхэлдэй, шар ягаан муурын харандаа хайрцаг, Meowie муурын хавчаар, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
+    "id": 1795000000015,
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-15.jpg",
+    "name": "Meowie багц #15 – Сайхан унтаарай",
+    "price": 65000,
+    "oldPrice": null,
+    "category": "giftset",
+    "soldOut": false,
+    "description": "Багцад орсон: Сайхан унтаарай наалттай цаас, Happy Hill цэнхэр торгон түрийвч, цэнхэр муурын термос, таяган чихэр, бэлгийн хайрцаг.",
+    "url": ""
+  },
+  {
     "id": 810061,
     "image": "https://cdn.zochil.shop/7af96b25-9415-46b5-9ba4-0527feafd9b7_t1500.jpg",
     "name": "Бүсгүй 1",

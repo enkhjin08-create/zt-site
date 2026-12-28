@@ -234,7 +234,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000008,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-8.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-8-hf.jpg",
     "name": "Meowie багц #8 – Хар Куроми муур",
     "price": 58000,
     "oldPrice": null,
@@ -245,7 +245,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000009,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-9.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-9-hf.jpg",
     "name": "Meowie багц #9 – Ногоон шинэ жил",
     "price": 62000,
     "oldPrice": null,
@@ -256,7 +256,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000010,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-10.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-10-hf.jpg",
     "name": "Meowie багц #10 – Хайртай",
     "price": 45000,
     "oldPrice": null,
@@ -267,7 +267,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000011,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-11.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-11-hf.jpg",
     "name": "Meowie багц #11 – Нил ягаан Куроми",
     "price": 58000,
     "oldPrice": null,
@@ -278,7 +278,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000012,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-12.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-12-hf.jpg",
     "name": "Meowie багц #12 – Багет барьсан далайчин",
     "price": 52000,
     "oldPrice": null,
@@ -289,7 +289,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000013,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-13.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-13-hf.jpg",
     "name": "Meowie багц #13 – Cute Kitten",
     "price": 48000,
     "oldPrice": null,
@@ -300,7 +300,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000014,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-14.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-14-hf.jpg",
     "name": "Meowie багц #14 – Солонго малгайт муур",
     "price": 55000,
     "oldPrice": null,
@@ -311,7 +311,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000015,
-    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-15.jpg",
+    "image": "https://zuvhuntuund.com/images/uploads/meowie-set-15-hf.jpg",
     "name": "Meowie багц #15 – Сайхан унтаарай",
     "price": 65000,
     "oldPrice": null,

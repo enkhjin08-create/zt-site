@@ -219,6 +219,13 @@ async function initProducts(){
         if(next.some((u, i) => u !== p.images[i])){ p.images = next.filter((u, i) => next.indexOf(u) === i); hit = true; }
       }
       if(hit && !(Array.isArray(p.images) && p.images.length)) p.images = [url];
+      // e[2] = нэмэлт зургууд (файлын нэр) — галерейн эхэнд тавина
+      if(Array.isArray(e[2]) && e[2].length){
+        const extra = e[2].map(f => PHOTO_BASE + f);
+        const rest = (Array.isArray(p.images) && p.images.length ? p.images : [p.image]).filter(u => u && !extra.includes(u));
+        p.images = extra.concat(rest);
+        p.image = p.images[0];
+      }
     });
   }
 

@@ -1645,7 +1645,8 @@ const PHOTO_PATCH = {
  ],
  "424682": [
   "ab3bb9dc",
-  "pic-424682.jpg"
+  "pic-424682.jpg",
+  ["two-of-us-front.jpg"]
  ],
  "424683": [
   "23b0396e",

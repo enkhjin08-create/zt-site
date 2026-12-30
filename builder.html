@@ -575,9 +575,13 @@ function buildOrderText(){
   } else lines.push("Хүргэлт: " + formatPrice(getDeliveryFee()));
   if(discount > 0) lines.push("Купон (" + box.couponCode + "): -" + formatPrice(discount));
   lines.push("Нийт төлөх дүн: " + formatPrice(grandTotal));
-  lines.push("");
-  lines.push("Данс: " + BANK_INFO.account + " (" + BANK_INFO.holder + ")");
-  lines.push("Гүйлгээний утга: " + ensureOrderNumber());
+  // ⚠️ Дансны мэдээллийг "зөвшөөрч, төлбөрийн мэдээлэл харах" товч дарагдтал харуулахгүй —
+  // эс бөгөөс хүн захиалга бүртгэгдэхээс өмнө мөнгөө шилжүүлчихээд админд харагдахгүй болно.
+  if(agreedToTerms){
+    lines.push("");
+    lines.push("Данс: " + BANK_INFO.account + " (" + BANK_INFO.holder + ")");
+    lines.push("Гүйлгээний утга: " + ensureOrderNumber());
+  }
   return lines.join("\n");
 }
 

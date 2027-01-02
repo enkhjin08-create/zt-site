@@ -259,6 +259,7 @@ const PRODUCTS = [
   },
   {
     "id": 1795000000009,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/meowie-set-9-v3.jpg",
     "name": "Meowie багц #9 – Ногоон шинэ жил",
     "price": 72000,
@@ -1385,6 +1386,7 @@ const PRODUCTS = [
   },
   {
       "id": 1793000000002,
+      "hidden": true,
       "image": "https://zuvhuntuund.com/images/uploads/pic-1793000000002.jpg",
       "name": "Улаан сэнжтэй Christmas аяга",
       "price": 23500,

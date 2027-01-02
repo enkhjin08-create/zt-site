@@ -3,6 +3,7 @@
 const PRODUCTS = [
   {
     "id": 1794000000001,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-1.jpg",
     "name": "Монита багц #1 – Санта Өвөөгийн Шуудан",
     "price": 23000,
@@ -14,6 +15,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000002,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-2.jpg",
     "name": "Монита багц #2 – Мини Цасан Хүн",
     "price": 14000,
@@ -25,6 +27,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000003,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-3.jpg",
     "name": "Монита багц #3 – Gingerbread Байшин",
     "price": 18000,
@@ -36,6 +39,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000004,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-4.jpg",
     "name": "Монита багц #4 – Ягаан Байшин",
     "price": 19000,
@@ -47,6 +51,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000005,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-5.jpg",
     "name": "Монита багц #5 – Ягаан Хаалга",
     "price": 19000,
@@ -58,6 +63,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000006,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-6.jpg",
     "name": "Монита багц #6 – Шинэ Жилийн Дэлгүүр",
     "price": 20000,
@@ -69,6 +75,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000007,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-7.jpg",
     "name": "Монита багц #7 – Secret Ingredient",
     "price": 65000,
@@ -80,6 +87,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000008,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-8.jpg",
     "name": "Монита багц #8 – Зөвхөн Түүнд - Шинэ Оны Эхлэл",
     "price": 48000,
@@ -91,6 +99,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000009,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-9.jpg",
     "name": "Монита багц #9 – Шинэ Жилийн Ном",
     "price": 31000,
@@ -102,6 +111,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000010,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-10.jpg",
     "name": "Монита багц #10 – Зул Сарын Аяга",
     "price": 35000,
@@ -113,6 +123,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000011,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-11.jpg",
     "name": "Монита багц #11 – Цасан Ширхэгтэй Цонх",
     "price": 35000,
@@ -124,6 +135,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000012,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-12.jpg",
     "name": "Монита багц #12 – Цасан Ширхэгтэй Цонх (Цасан хүн аяга)",
     "price": 40000,
@@ -135,6 +147,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000013,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-13.jpg",
     "name": "Монита багц #13 – Цаасан Чихэр",
     "price": 25000,
@@ -146,6 +159,7 @@ const PRODUCTS = [
   },
   {
     "id": 1794000000014,
+    "hidden": true,
     "image": "https://zuvhuntuund.com/images/uploads/monita-14.jpg",
     "name": "Монита багц #14 – Санта Өвөөгийн Бээлий",
     "price": 44000,
